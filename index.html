@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlueMap Player Analytics</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="map-shell">
+    <iframe
+      id="mapFrame"
+      title="Интерактивная карта BlueMap"
+      allow="fullscreen"
+    ></iframe>
+    <canvas id="mapOverlay" aria-hidden="true"></canvas>
+    <div id="selectionOverlay" aria-hidden="true"></div>
+  </div>
+  <nav id="mapControls" aria-label="Управление картой" hidden>
+    <button id="zoomIn" aria-label="Приблизить">+</button>
+    <button id="zoomOut" aria-label="Отдалить">−</button>
+    <button id="resetMap">К центру</button>
+    <span id="tileStatus" role="status"></span>
+  </nav>
+  <div id="mapPreload" class="map-preload" role="status" aria-live="polite">
+    <div class="preload-card">
+      <h1>Подготовка карты</h1>
+      <p id="preloadMessage">Загружаем тайлы BlueMap в кэш браузера…</p>
+      <progress id="preloadProgress" max="1"></progress>
+      <button id="openMapButton" type="button" hidden>Продолжить без недоступных тайлов</button>
+    </div>
+  </div>
+  <aside class="panel">
+    <h1>Аналитика карты</h1>
+    <label>Начало <input id="dateFrom" type="datetime-local"></label>
+    <label>Конец <input id="dateTo" type="datetime-local"></label>
+    <label>Игрок
+      <select id="playerSelect"><option value="">Все игроки</option></select>
+    </label>
+    <button id="loadButton">Загрузить период</button>
+    <button id="bboxButton">Выделить область</button>
+    <button id="overlayToggle" type="button" aria-pressed="true">Оверлей: включён</button>
+    <details class="overlay-settings">
+      <summary>Настройки оверлея</summary>
+      <label><input id="heatmapToggle" type="checkbox"> Тепловая карта</label>
+      <label><input id="trajectoryToggle" type="checkbox" checked> Траектории и точки</label>
+      <label for="overlayOpacity">Общая непрозрачность
+        <output id="overlayOpacityValue" for="overlayOpacity">75%</output>
+        <input id="overlayOpacity" type="range" min="0" max="100" value="75">
+      </label>
+      <label for="heatCellSize">Сторона квадрата
+        <output id="heatCellSizeValue" for="heatCellSize">96 блоков</output>
+        <input id="heatCellSize" type="range" min="16" max="1024" step="16" value="96">
+      </label>
+    </details>
+    <div id="status">Готово</div>
+    <div id="bboxStats"></div>
+  </aside>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
